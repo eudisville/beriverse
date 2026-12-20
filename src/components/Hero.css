@@ -1,0 +1,155 @@
+.hero {
+  height: 88vh;
+  /* position: relative; */
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%), url(../assets/team.jpg) center/cover no-repeat;
+  color: #fff;
+}
+
+/* ---------- Visuel circulaire ---------- */
+/* .hero__visual {
+  position: absolute;
+  top: 12px;
+  right: 124px;
+  width: min(680px, 43vw);
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.4) 100%), url(../assets/team.jpg) center/cover no-repeat;
+  z-index: 1;
+  animation: hero-float 9s ease-in-out infinite;
+} */
+
+.hero__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 50%;
+  display: block;
+}
+
+/* ---------- Texte ---------- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 220px 48px 0;
+}
+
+.hero__title {  
+  margin: 20px 0;
+  font-size: 104px;
+  font-weight: 400;
+  line-height: 0.95;
+  /* letter-spacing: -0.035em; */
+}
+
+.hero__title span {
+  display: block;
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.hero__title span:nth-child(2) { animation-delay: 0.12s; }
+.hero__title span:nth-child(3) { animation-delay: 0.24s; }
+
+.hero__text {
+  margin: 0;
+  max-width: 780px;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 0;
+  animation: hero-rise 0.8s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+/* ---------- Bouton pause ---------- */
+.hero__pause {
+  position: absolute;
+  right: 40px;
+  bottom: 40px;
+  z-index: 3;
+  width: 60px;
+  height: 60px;
+  display: none;
+  place-items: center;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hero__pause:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+
+.hero__pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes hero-rise {
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(10px); }
+}
+
+@keyframes hero-slide {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(-10px); }
+}
+
+.hero.is-paused .hero__visual,
+.hero.is-paused .hero__shape {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero *::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .hero__visual { right: 40px; }
+  .hero__shape--1 { left: 120px; }
+  .hero__shape--2 { left: 220px; }
+  .hero__shape--3 { left: 470px; }
+  .hero__content { padding-left: 32px; }
+}
+
+@media (max-width: 900px) {
+  .hero { min-height: auto; padding-bottom: 120px; }
+
+  .hero__visual {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 82vw;
+    margin: 32px auto 0;
+  }
+
+  .hero__shapes { display: none; }
+
+  .hero__content {
+    padding: 56px 24px 0;
+    max-width: none;
+  }
+
+  .hero__title { font-size: clamp(2.8rem, 13vw, 4.5rem); }
+  .hero__text { font-size: 1.05rem; }
+
+  .hero__pause { right: 20px; bottom: 20px; width: 52px; height: 52px; }
+}

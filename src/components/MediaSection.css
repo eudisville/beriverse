@@ -1,0 +1,96 @@
+.media {
+  --media-bg: var(--sand, #ffffff);
+  --media-fg: #14142b;
+  --media-link: var(--blue, #2020e0);
+  background: var(--media-bg);
+  color: var(--media-fg);
+  padding: clamp(40px, 8vh, 68px) 0;
+}
+
+.media--white { --media-bg: #fff; }
+
+.media--blue {
+  --media-bg: var(--blue, #2020e0);
+  --media-fg: #fff;
+  --media-link: #fff;
+}
+
+.media__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+}
+
+/* Image à droite : on inverse l'ordre visuel sans toucher au DOM */
+.media--reverse .media__figure { order: 2; }
+
+/* ---------- Image ---------- */
+.media__figure {
+  margin: 0;
+  aspect-ratio: 1 / 1;
+  max-height: 78vh;
+  overflow: hidden;
+  background: #dcdcf5;
+}
+
+.media__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Texte ---------- */
+.media__content {
+  max-width: 31em;
+}
+
+.media__title {
+  margin: 0 0 clamp(20px, 3vh, 32px);
+  font-size: clamp(1.9rem, 3vw, 2.8rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.media__text p {
+  margin: 0 0 1.9em;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.media__text p:last-child { margin-bottom: 0; }
+
+.media__text a {
+  color: var(--media-link);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.media__text a:hover { opacity: 0.75; }
+
+.media__text a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.media__cta { margin-top: 36px; }
+
+.media--blue .circle-link { color: #fff; }
+.media--blue .circle-link__icon { background: #fff; color: var(--blue, #2020e0); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .media__inner {
+    padding: 0 24px;
+    grid-template-columns: 1fr;
+  }
+  .media--reverse .media__figure { order: 0; }
+  .media__figure { aspect-ratio: 4 / 3; max-height: none; }
+  .media__content { max-width: none; }
+}

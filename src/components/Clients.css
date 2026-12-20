@@ -1,0 +1,68 @@
+.clients {
+  background: #fff;
+  color: #14142b;
+  padding: clamp(72px, 14vh, 170px) 0;
+  border-bottom: 1px solid #ececf2;
+}
+
+.clients__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.clients__title {
+  margin: 0 0 clamp(40px, 7vh, 72px);
+  font-size: clamp(1.8rem, 3.2vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+.clients__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px clamp(40px, 5vw, 70px);
+}
+
+.clients__item {
+  height: 80px;
+  min-width: 140px;
+  display: flex;
+  align-items: center;
+}
+
+.clients__item img {
+  max-height: 100%;
+  max-width: 190px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* Affiché tant que le fichier logo est absent */
+.clients__fallback {
+  padding: 14px 22px;
+  border: 1px dashed #c9c9e6;
+  border-radius: 8px;
+  color: #6b6b8a;
+  font-size: 1.05rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+  .clients__inner { padding: 0 32px; }
+}
+
+@media (max-width: 900px) {
+  .clients { padding: 56px 0 64px; }
+  .clients__inner { padding: 0 24px; }
+  .clients__title br { display: none; }
+  .clients__list { gap: 24px 36px; }
+  .clients__item { height: 60px; min-width: 110px; }
+  .clients__item img { max-width: 140px; }
+}

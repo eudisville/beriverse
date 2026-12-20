@@ -1,0 +1,46 @@
+.circle-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: #14142b;
+  text-decoration: none;
+}
+
+.circle-link__icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue, #2020e0);
+  color: #fff;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.circle-link__icon svg { transition: transform 0.25s ease; }
+
+.circle-link__label {
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.circle-link:hover .circle-link__icon {
+  background: #0f0f9a;
+  transform: scale(1.06);
+}
+.circle-link:hover .circle-link__icon svg { transform: translateX(3px); }
+
+.circle-link:focus-visible {
+  outline: 2px solid var(--blue, #2020e0);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+@media (max-width: 900px) {
+  .circle-link__icon { width: 54px; height: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circle-link__icon,
+  .circle-link__icon svg { transition: none; }
+}

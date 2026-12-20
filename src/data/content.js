@@ -1,17 +1,17 @@
 // ✏️ Modifiez ici le nom et les textes de votre entreprise.
 export const BRAND = "Beriverse";
 
-import afribank from "./assets/afribank.png";
-import afrolink from "./assets/afrolink.png";
-import civ from "./assets/civ.png";
-import corance from "./assets/co.png";
-import beh from "./assets/BeH.png";
-import moven from "./assets/moven.png";
+import afribank from "../assets/afribank.png";
+import afrolink from "../assets/afrolink.png";
+import civ from "../assets/civ.png";
+import corance from "../assets/co.png";
+import beh from "../assets/BeH.png";
+import moven from "../assets/moven.png";
 
 // EVENT IMPORTS
-import eventsPhoto from "./assets/suite.jpg";
-import event1 from "./assets/camp.png";
-import event2 from "./assets/tremplin.png";
+import eventsPhoto from "../assets/suite.jpg";
+import event1 from "../assets/camp.png";
+import event2 from "../assets/tremplin.png";
 
 
 export const PARTNERS = [
@@ -58,17 +58,16 @@ export const T = {
     tabs: ["Entreprises", "Grand public"],
     // Exemple pour biz
     biz: [
-      ["Formation Entreprise", "Développez les compétences de vos équipes pour gagner en efficacité, améliorer vos performances et accélérer la transformation de votre organisation.", "card-formation"],
-      ["Consulting IT", "Modernisez vos processus, adoptez les technologies adaptées à vos enjeux et gagnez en productivité grâce à des solutions numériques concrètes.", "card-tech"],
-      ["Edge AI", "Transformez vos données en intelligence exploitable et automatisez vos processus grâce à des technologies avancées qui renforcent votre performance et votre capacité d’innovation.", "card-ai"],
+      ["Formation Entreprise", "Développez les compétences…", "card-formation", "formation"],
+      ["Consulting", "Modernisez vos processus…", "card-tech", "consulting"],
+      ["Edge AI", "Transformez vos données…", "card-ai", "edge-ai"],
     ],
     partnersLabel: "Ils nous font confiance",
     partnersTitle: "Les entreprises font confiance à Beriverse pour développer leurs compétences et accélérer leur transformation technologique.",  
 
     // Exemple pour pub
     pub: [
-      ["Beriverse Academy", "Développez des compétences concrètes, immédiatement applicables pour gagner en efficacité, évoluer professionnellement et saisir de nouvelles opportunités.", "card-academy"],
-      // ["English Center", "Permettre aux apprenants de développer un anglais réellement utilisable dans leur vie professionnelle, leurs études et leurs projets internationaux.", "card-english"],
+      ["Beriverse Academy", "Développez des compétences concrètes…", "card-academy", "academy"],
     ],
     figTitle: "Notre impact en chiffres",
     figs: [["1000+", "Apprenants formés"], ["35+", "Entreprises accompagnées"], ["3", "Années d'existence"], ["150+", "Projets Réalisés"]],
@@ -105,14 +104,12 @@ export const T = {
     expTitle: "Our expertise",
     tabs: ["Business", "Consumers"],
     biz: [
-      ["Consulting", "Strategic guidance for your company's digital transformation.", "card-tech"],
-      ["Edge AI", "Leverage your data to make faster decisions and automate your processes.", "card-formation"],
-      ["Professional training", "Tailor-made programs to develop your teams' skills.", "card-ai"],
+      ["Consulting", "Strategic guidance…", "card-tech", "consulting"],
+      ["Edge AI", "Leverage your data…", "card-ai", "edge-ai"],
+      ["Professional training", "Tailor-made programs…", "card-formation", "formation"],
     ],
     pub: [
-      ["Beriverse Academy", "Online and in-person courses, from beginner to professional.", "card-academy"],
-      ["English Center", "Learn English at your own pace, on mobile, even with a low connection.", "card-english"],
-      ["Apps", "Mobile and web applications to make everyday life easier for families.", "card-apps"],
+      ["Beriverse Academy", "Online and in-person courses…", "card-academy", "academy"],
     ],
     partnersLabel: "Our partners",
     partnersTitle: "Companies and institutions rely on Beriverse to build their AI, Data and Cybersecurity skills.",

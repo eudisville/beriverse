@@ -1,0 +1,94 @@
+.about {
+  background: #fff;
+  color: #14142b;
+  padding: clamp(64px, 11vh, 130px) 0;
+}
+
+.about__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ---------- Texte ---------- */
+.about__text {
+  margin: 0 0 clamp(36px, 5vh, 56px);
+  max-width: 970px;
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.38;
+  /* letter-spacing: -0.01em; */
+}
+
+.about__text a {
+  color: var(--blue, #2020e0);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.about__text a:hover {
+  color: #0f0f9a;
+}
+
+.about__text a:focus-visible,
+.about__cta:focus-visible {
+  outline: 2px solid var(--blue, #2020e0);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* ---------- Bouton rond + label ---------- */
+.about__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  color: #14142b;
+  text-decoration: none;
+}
+
+.about__cta-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue, #2020e0);
+  color: #fff;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.about__cta-icon svg {
+  transition: transform 0.25s ease;
+}
+
+.about__cta-label {
+  font-size: 1.05rem;
+  font-weight: 400;
+}
+
+.about__cta:hover .about__cta-icon {
+  background: #0f0f9a;
+  transform: scale(1.06);
+}
+
+.about__cta:hover .about__cta-icon svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .about__inner { padding: 0 32px; }
+}
+
+@media (max-width: 900px) {
+  .about { padding: 56px 0 64px; }
+  .about__inner { padding: 0 24px; }
+  .about__text { font-size: clamp(1.35rem, 5.4vw, 1.9rem); line-height: 1.42; }
+  .about__cta-icon { width: 54px; height: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__cta-icon,
+  .about__cta-icon svg { transition: none; }
+}

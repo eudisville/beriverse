@@ -1,0 +1,149 @@
+.catalog {
+  background: black;
+  color: #fff;
+  padding: 0 0 clamp(64px, 10vh, 120px);
+}
+
+.catalog__inner {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start; /* colonnes indépendantes : l'une peut être plus haute */
+}
+
+/* ---------- Item ---------- */
+.catalog__item {
+  border-top: 1px solid #fff;
+}
+
+.catalog__heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.catalog__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 36px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.catalog__name {
+  font-size: clamp(1.2rem, 1.5vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.2;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.catalog__trigger:hover .catalog__name,
+.catalog__item.is-open .catalog__name {
+  border-bottom-color: #fff;
+}
+
+.catalog__trigger:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.catalog__chevron {
+  flex: none;
+  transition: transform 0.3s ease;
+}
+
+.catalog__item.is-open .catalog__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Panneau (animation de hauteur sans JS) ---------- */
+.catalog__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* sorti du focus et des lecteurs d'écran quand fermé */
+  transition: grid-template-rows 0.35s ease, visibility 0s linear 0.35s;
+}
+
+.catalog__item.is-open .catalog__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.35s ease, visibility 0s;
+}
+
+.catalog__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.catalog__desc {
+  margin: 0 0 16px;
+  max-width: 34em;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.catalog__services {
+  list-style: none;
+  margin: 0 0 32px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.catalog__services li + li:not(.catalog__more)::before {
+  content: "|";
+  margin: 0 10px;
+  opacity: 0.85;
+}
+
+.catalog__more { margin-left: 2px; }
+
+.catalog__more button {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.catalog__more button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1280px) {
+  .catalog__inner { padding: 0 32px; }
+}
+
+@media (max-width: 900px) {
+  .catalog__inner {
+    padding: 0 24px;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .catalog__trigger { padding: 26px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog__panel,
+  .catalog__item.is-open .catalog__panel,
+  .catalog__chevron,
+  .catalog__name { transition: none; }
+}

@@ -1,10 +1,10 @@
 // ✏️ Pour ajouter un membre : copiez un bloc dans MEMBERS et modifiez-le.
 // Photo (facultative) : placez l'image dans public/team/ puis écrivez photo: "/team/prenom-nom.jpg".
 // Sans photo, les initiales du membre s'affichent. dept doit être une clé de depts ci-dessous.
-import Eudes from "./assets/eudes.png"
-import Kra from "./assets/Kra.png"
-import Manu from "./assets/Manu.png"
-import Mira from "./assets/mira.jpg"
+import Eudes from "../assets/eudes.png"
+import Kra from "../assets/Kra.png"
+import Manu from "../assets/Manu.png"
+import Mira from "../assets/mira.jpg"
 
 export const MEMBERS = [
   { name: "Eudes M. Koffi", dept: "direction", photo: Eudes, linkedin: "https://www.linkedin.com/in/eudes-m-koffi-163a46203/",
